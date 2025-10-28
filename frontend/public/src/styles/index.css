@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-netflix-black text-netflix-text font-sans;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-netflix-red hover:bg-red-700 text-white font-bold py-3 px-6 rounded transition-all duration-200 transform hover:scale-105;
+  }
+  
+  .btn-secondary {
+    @apply bg-netflix-gray hover:bg-gray-600 text-white font-bold py-3 px-6 rounded border border-gray-600 transition-all duration-200;
+  }
+  
+  .card {
+    @apply bg-netflix-dark rounded-lg p-6 border border-netflix-gray hover:border-netflix-red transition-all duration-300 hover:shadow-2xl hover:shadow-red-500/10;
+  }
+  
+  .input-field {
+    @apply bg-netflix-gray border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:border-netflix-red focus:ring-1 focus:ring-netflix-red w-full;
+  }
+  
+  .nav-link {
+    @apply text-gray-300 hover:text-white transition-colors duration-200 font-medium;
+  }
+  
+  .nav-link.active {
+    @apply text-netflix-red font-semibold;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #2F2F2F;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #E50914;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B81D24;
+}
+
+/* Netflix-like loading animation */
+.netflix-loader {
+  width: 48px;
+  height: 48px;
+  border: 5px solid #2F2F2F;
+  border-bottom-color: #E50914;
+  border-radius: 50%;
+  display: inline-block;
+  animation: rotation 1s linear infinite;
+}
+
+@keyframes rotation {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
